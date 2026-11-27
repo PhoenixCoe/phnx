@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Get Phnx
-        run: curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/phnx/phnx-linux.gz" | gunzip > "$RUNNER_TEMP/phnx" && chmod +x "$RUNNER_TEMP/phnx"
+        run: curl -fsSL "https://raw.githubusercontent.com/PhoenixCoe/phnx/main/phnx-linux.gz" | gunzip > "$RUNNER_TEMP/phnx" && chmod +x "$RUNNER_TEMP/phnx"
       - name: Build
         run: $RUNNER_TEMP/phnx build
       - uses: actions/configure-pages@v5
