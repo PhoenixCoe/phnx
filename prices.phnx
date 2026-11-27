@@ -1,0 +1,10 @@
+!- hidden:
+kind: table;
+name: ~Prices~;
+-!
+
+!- shown:
+{item: ~Tea~, price: ~£2.00~, stock: 14}
+{item: ~Toast~, price: ~£1.50~, stock: 9}
+{item: ~Soup~, price: ~£3.80~, stock: 0}
+-!

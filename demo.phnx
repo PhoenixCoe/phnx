@@ -1,0 +1,464 @@
+!- hidden:
+kind: shared;
+phnx: 2;
+name: ~Phnx demo~;
+about: ~Everything Phnx can do, working.~;
+start: #home;
+icon: "images/phnx-mark.svg";
+use: "looks.phnx";
+use: "rocket.phnx";
+use: "logo.phnx";
+use: "prices.phnx";
+use: "tips.phnx";
+font: ~PMC Header~ "fonts/pmc-header.woff2";
+font: ~PMC Font~ "fonts/pmc-font.woff2";
+font: ~Inter~ google 400 700;
+
+.. values ..
+num %clicks < 0;
+text %name < ~Phoenix~;
+num %cups < 3;
+num %level < 40;
+num %pi < 3.14159;
+flag %on < yes;
+text %colour < ~green~;
+list %colours < {~green~, ~goldenrod~, ~tomato~, ~black~};
+text %secret < ~~;
+%pic < none;
+list %fruit < {~pear~, ~apple~, ~fig~, ~kiwi~};
+list %things < {
+    {name: ~Red~, hex: ~#d1453b~},
+    {name: ~Green~, hex: ~#337957~},
+    {name: ~Gold~, hex: ~#b49a57~}
+};
+text %said < ~nothing yet~;
+text %waiting < ~~;
+text %clock < ~--:--:--~;
+num %roll < 0;
+num %rand < 0;
+list %log < {};
+num %frames < 0;
+flag %playing < no;
+num %turn < 20;
+num %dotx < 20;
+num %sun < 40;
+num %spotted < 0;
+text %tip < ~~;
+text %tipfrom < ~~;
+text %sent < ~~;
+keep num %visits < 0;
+keep text %note < ~Type here. It stays after a reload.~;
+
+.. moves ..
+&double %n <:
+    > %n x 2
+:>
+
+&greet %who <:
+    > ~Hi, ~ + %who + ~!~
+:>
+
+&roll <:
+    %roll < random 1 to 6;
+:>
+
+.. sparks ..
+*load <:
+    %visits++;
+    %tip < random %tips;
+    %tipfrom < ~A random tip from tips.phnx.~;
+:>
+
+*every 1s <:
+    %clock < now.time;
+:>
+
+*key ~r~ <:
+    &roll
+:>
+
+*change %roll <:
+    %log < %log + ~Rolled %roll at %clock~;
+:>
+
+*frame <:
+    | %playing <:
+        %frames++;
+        %turn < %turn + 1;
+        | %turn atleast 360 <: %turn < 0; :>
+        %dotx < %dotx + 1.5;
+        | %dotx over 220 <: %dotx < 20; :>
+    :>
+:>
+-!
+
+!- shown:
+#home $page <:
+    box $top <:
+        title ~Phnx demo~ $big
+        words ~Everything Phnx can do, working. The left side says what made each thing.~ $hint
+    :>
+
+    box $list <:
+
+        box $item <:
+            &side ~Text effects~, ~\$b\$ \$i\$ \$u\$ \$s\$ \$caps\$ \$code\$ \$mark\$ \$up\$ \$down\$, sizes, colours, weights~
+            box $out <:
+                words ~$b$bold$$  $i$italic$$  $u$underline$$  $s$crossed out$$  $caps$caps$$  $code$code$$  $mark$marked$$~
+                words ~E = mc$up$2$$ and H$down$2$$O~
+                words ~$28px$big$$  $12px$small$$  $tomato$tomato$$  $#337957, b$hex green$$  $300$weight 300$$  $Bold800$weight 800$$~
+            :>
+        :>
+
+        box $item <:
+            &side ~Moving text~, ~\$shake\$ \$pop\$ \$glow\$ \$wave\$ \$type 3s\$ \$count\$~
+            box $out <:
+                words ~$shake$shake$$   $pop$pop$$   $glow$glow$$   $wave$wave$$~
+                words ~$type 3s$This line types itself out.$$~
+                words ~$count$%clicks$$~ $stat
+                button ~Count up by 25~ $btn *tap <: %clicks < %clicks + 25; :>
+            :>
+        :>
+
+        box $item <:
+            &side ~Fonts~, ~font: from a file, from Google, or a CSS font~
+            box $out <:
+                words ~$PMC Header, 34px$PMC Header from a file$$~
+                words ~$PMC Font, 18px$PMC Font from a file$$~
+                words ~$Inter, 20px, 700$Inter from Google Fonts$$~
+                words ~$Georgia, 20px$Georgia, a CSS font$$~
+            :>
+        :>
+
+        box $item <:
+            &side ~Links~, ~link, \$link\$ in text, go #place, go ^url^~
+            box $out <:
+                words ~In text: $link #second$the second page$$ or $link ^https://pmcstudios.uk^$PMC Studios$$.~
+                row <:
+                    link ~Second page~ #second $ghost
+                    button ~go #second~ $btn *tap <: go #second :>
+                    button ~go ^pmcstudios.uk^~ $btn *tap <: go ^https://pmcstudios.uk^ :>
+                :>
+            :>
+        :>
+
+        box $item <:
+            &side ~Values~, ~num, text, flag, list and cards, with < ++ -- and maths~
+            box $out <:
+                words ~%clicks~ $stat
+                row <:
+                    button ~++~ $btn *tap <: %clicks++; :>
+                    button ~--~ $ghost *tap <: %clicks--; :>
+                    button ~< 0~ $ghost *tap <: %clicks < 0; :>
+                :>
+                words ~Maths: (%clicks + 3) x 2 = ~ + ((%clicks + 3) x 2)
+                words ~A list: %fruit~
+                words ~A card from a list: %things.first.name is %things.first.hex~
+            :>
+        :>
+
+        box $item <:
+            &side ~Dot-words~, ~.upper .lower .reverse .size .first .last .sort .round .time .date~
+            box $out <:
+                words ~%name.upper · %name.lower · %name.reverse · %name.size letters~
+                words ~%fruit.first · %fruit.last · %fruit.sort · %fruit.reverse~
+                words ~%pi rounds to %pi.round~
+                words ~Time %clock · today is ~ + today
+            :>
+        :>
+
+        box $item <:
+            &side ~Inputs~, ~input picks the control from the value: text, number, slider, tick box, secret, file, and pick~
+            box $out <:
+                input %name ~Your name~ $field
+                input %cups $field
+                input %level 0 to 100 $slider
+                row <:
+                    input %on $tick
+                    words ~Tick box: %on~
+                :>
+                pick %colour %colours $field
+                input %secret secret ~A password~ $field
+                input %pic file
+                | %pic <:
+                    row <:
+                        image %pic.url ~The picture you picked~ $thumb
+                        words ~%pic.name, %pic.size bytes~
+                    :>
+                :>
+                words ~Hi %name. %cups cups, level %level, colour $%colour, b$%colour$$, password %secret.size long.~
+            :>
+        :>
+
+        box $item <:
+            &side ~Forks~, ~| check <: :> then | else-if, | <: else, with over under atleast atmost == != has and or not~
+            box $out <:
+                input %level 0 to 100 $slider
+                | %level over 80 <: words ~$tomato, b$Loud ($$%level)~ :> | %level over 40 <: words ~$goldenrod, b$Medium$$~ :> | <: words ~$#337957, b$Quiet$$~ :>
+                | %on and %level atleast 50 <: words ~Tick box is on and the level is at least 50.~ :>
+                | not %on <: words ~The tick box is off.~ :>
+                | %fruit has ~fig~ <: words ~The fruit list has fig in it.~ :>
+            :>
+        :>
+
+        box $item <:
+            &side ~Loops~, ~@ a number, @ a list, @ letters of text, with stop and skip~
+            box $out <:
+                row <:
+                    @ 5 <:
+                        box $pip <: :>
+                    :>
+                :>
+                row <:
+                    @ %f in %fruit <:
+                        &chip %f
+                    :>
+                :>
+                row <:
+                    @ %ch in %name <:
+                        &chip %ch
+                    :>
+                :>
+                row <:
+                    @ %n in 1 to 10 <:
+                        | %n == 8 <: stop :>
+                        | %n == 4 <: skip :>
+                        &chip ~%n~
+                    :>
+                :>
+                words ~The last row skips 4 and stops at 8.~ $hint
+            :>
+        :>
+
+        box $item <:
+            &side ~Moves and parts~, ~&move does a job and > hands back an answer. &part reuses pieces.~
+            box $out <:
+                words ~&double 21 gives ~ + &double 21
+                words &greet %name
+                &chip ~This chip is a part from looks.phnx~
+            :>
+        :>
+
+        box $item <:
+            &side ~Sparks~, ~*tap *load *every *key *change *frame *seen~
+            box $out <:
+                words ~*load counted your visits: %visits~
+                words ~*every 1s runs the clock: %clock~
+                row <:
+                    button ~Roll~ $btn *tap <: &roll :>
+                    words ~or press R. Roll: %roll~
+                :>
+                | %log.size over 0 <: words ~*change logged: %log.last~ :> | <: words ~*change will log each roll here.~ :>
+                words ~*frame has drawn %frames frames. Press Play in the 3D row.~
+                box $fade *seen <: %spotted++; :> <:
+                    words ~*seen faded this in when it scrolled into view.~
+                :>
+            :>
+        :>
+
+        box $item <:
+            &side ~Saving~, ~keep: stays on this device~
+            box $out <:
+                input %note ~A note~ $field
+                words ~Reload the page. The note and your %visits visits stay.~
+            :>
+        :>
+
+        box $item <:
+            &side ~Actions~, ~copy, download, ask, wait, random~
+            box $out <:
+                row <:
+                    button ~copy~ $btn *tap <: copy %note :>
+                    button ~download~ $btn *tap <: download %note ~note.txt~ :>
+                    button ~ask~ $btn *tap <: %said < ask ~Say something~; :>
+                    button ~wait 2s~ $btn *tap <:
+                        %waiting < ~Waiting...~;
+                        wait 2s
+                        %waiting < ~Done waiting.~;
+                    :>
+                    button ~random~ $btn *tap <: %rand < random 1 to 100; :>
+                :>
+                words ~You said: %said~
+                words ~Random: %rand  %waiting~
+            :>
+        :>
+
+        box $item <:
+            &side ~Internet~, ~get with oops, post with oops~
+            box $out <:
+                words %tip $quote
+                words %tipfrom $hint
+                row <:
+                    button ~get~ $btn *tap <:
+                        %tipfrom < ~From api.github.com/zen, using get.~;
+                        %tip < get ^https://api.github.com/zen^ oops <:
+                            %tip < random %tips;
+                            %tipfrom < ~The internet didn't answer, so oops picked one from tips.phnx.~;
+                        :>;
+                    :>
+                    button ~post~ $ghost *tap <:
+                        %sent < ~Sent. The server answered.~;
+                        post {from: ~Phnx~, at: %clock} ^https://httpbin.org/post^ oops <:
+                            %sent < ~post failed, so oops ran.~;
+                        :>
+                    :>
+                :>
+                words %sent
+            :>
+        :>
+
+        box $item <:
+            &side ~Pieces~, ~title subtitle words image link button box row stack header nav section footer form table~
+            box $out <:
+                subtitle ~A subtitle~
+                image "images/phnx-mark.svg" ~The Phnx mark~ $thumb
+                row <:
+                    header $mini <: words ~header~ :>
+                    nav $mini <: words ~nav~ :>
+                    section $mini <: words ~section~ :>
+                    footer $mini <: words ~footer~ :>
+                :>
+                stack $mini <:
+                    words ~stack: one~
+                    words ~two~
+                    words ~three~
+                :>
+                form $mini <:
+                    input %name ~A form input~ $field
+                    button ~Send the form~ $btn *tap <: %said < ~the form, from %name~; :>
+                :>
+                table %prices $tbl
+            :>
+        :>
+
+        box $item <:
+            &side ~Video and audio~, ~video "file" and audio "file"~
+            box $out <:
+                video "media/clip.mp4" $video
+                audio "media/tone.mp3"
+            :>
+        :>
+
+        box $item <:
+            &side ~Looks~, ~\$look <: CSS :> with *hover *press *focus *seen and | dark | phone | still~
+            box $out <:
+                row <:
+                    button ~Hover and press me~ $btn *tap <: %clicks++; :>
+                    link ~Tab to me~ #second $ghost
+                :>
+                box $modes <:
+                    words ~Green edge on a big screen, gold edge on a narrow one, darker in dark mode.~
+                :>
+            :>
+        :>
+
+        box $item <:
+            &side ~3D~, ~scene camera light floor cube ball tube cone ring group, a model file, orbit, shine glow glass~
+            box $out <:
+                scene ~A rocket with shapes around it~ $stage <:
+                    camera <: at: 6, 4, 8;; look: 0, 1.2, 0;; orbit: yes; :>
+                    light <: at: 4, 9, 6; :>
+                    floor $ground
+                    &rocket <: turn: 0, %turn, 0; :>
+                    group <:
+                        turn: 0, 0 - %turn, 0;
+                        cube $green3d <: at: 2.6, 0.5, 0; :>
+                        ball $gold3d <: at: -2.6, 0.5, 0; :>
+                        tube $ink3d <: at: 0, 0.5, 2.6;; size: 0.8, 1, 0.8; :>
+                        cone $glow3d <: at: 0, 0.5, -2.6;; size: 0.9, 1, 0.9; :>
+                    :>
+                    ring $gold3d <: at: 0, 4, 0;; turn: 90, 0, 0;; size: 1.2; :>
+                    cube $glass3d <: at: 2.4, 1.8, -2.4;; size: 1.2; :>
+                :>
+                input %turn 0 to 360 $slider
+                row <:
+                    | %playing <:
+                        button ~Pause~ $ghost *tap <: %playing < no; :>
+                    :> | <:
+                        button ~Play~ $btn *tap <: %playing < yes; :>
+                    :>
+                    words ~Drag the scene to look around.~ $hint
+                :>
+            :>
+        :>
+
+        box $item <:
+            &side ~Drawings~, ~drawing with rect circle line shape label group, and a drawing file~
+            box $out <:
+                drawing ~A sun over hills with a moving dot~ $art <:
+                    size: 240, 140;
+                    rect $sky <: at: 0, 0;; size: 240, 140; :>
+                    circle $sun <: at: 180, 46;; size: %sun; :>
+                    shape $hill <: points: 0, 140, 76, 64, 150, 140; :>
+                    shape $hill2 <: points: 96, 140, 176, 84, 240, 140; :>
+                    line $path <: from: 20, 124;; to: 220, 124;; width: 3; :>
+                    circle $dot <: at: %dotx, 124;; size: 12; :>
+                    group <:
+                        turn: -6;
+                        label ~Phnx~ <: at: 14, 30;; size: 18; :>
+                    :>
+                :>
+                input %sun 10 to 90 $slider
+                &logo $bigmark
+            :>
+        :>
+
+        box $item <:
+            &side ~Mixing files~, ~use: "file.phnx" brings in a kit, data, a table, a model or a drawing~
+            box $out <:
+                &prices $tbl
+                words ~prices.phnx is a table. &prices draws it and \%prices holds its %prices.size rows.~
+                words ~tips.phnx is data with %tips.size tips. looks.phnx is a kit of looks and parts. rocket.phnx is a model. logo.phnx is a drawing.~
+            :>
+        :>
+
+        box $item <:
+            &side ~Pages~, ~#place, #place \%item in \%list, and #missing for 404~
+            box $out <:
+                words ~This file makes a home page, a second page, one page for each colour in a list, and a 404 page.~
+                row <:
+                    link ~Second page~ #second $ghost
+                    @ %t in %things <:
+                        link %t.name #thing %t $ghost
+                    :>
+                :>
+            :>
+        :>
+
+        box $item <:
+            &side ~Other kinds~, ~kind: page site redirect scene model drawing kit data table~
+            box $out <:
+                words ~A redirect file sends an old address somewhere new. A scene, model or drawing file can also be built on its own as a full-screen page. Drawings also save as .svg.~
+            :>
+        :>
+
+    :>
+:>
+
+#second $page <:
+    name: ~Second page · Phnx demo~;
+    box $top <:
+        title ~Second page~ $big
+        words ~Another place in the same file, with its own address and its own tab name.~
+        link ~Back to the demo~ #home $ghost
+    :>
+:>
+
+#thing %t in %things $page <:
+    name: ~%t.name · Phnx demo~;
+    box $top <:
+        title ~$%t.hex$%t.name$$~ $big
+        words ~This page was made from one card in a list. Its colour is %t.hex.~
+        link ~Back to the demo~ #home $ghost
+    :>
+:>
+
+#missing $page <:
+    name: ~Not found · Phnx demo~;
+    box $top <:
+        title ~$shake$404$$~ $big
+        words ~There's no page here.~
+        link ~Back to the demo~ #home $ghost
+    :>
+:>
+-!

@@ -1,0 +1,13 @@
+!- hidden:
+kind: data;
+
+.. used by demo.phnx ..
+list %tips < {
+    ~Every start has an end.~,
+    ~One symbol, one job.~,
+    ~Values end with a semicolon.~,
+    ~Looks are plain CSS after the colon.~,
+    ~Parts are written once and used everywhere.~,
+    ~A fork only carries on if the | is on the same line.~
+};
+-!

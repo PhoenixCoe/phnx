@@ -1,0 +1,339 @@
+!- hidden:
+kind: kit;
+
+.. parts ..
+&side %name, %hint <:
+    box <:
+        words %name $name
+        words %hint $hint
+    :>
+:>
+
+&chip %text <:
+    words %text $chip
+:>
+
+.. page ..
+$page <:
+    background: #ffffff;
+    color: #171717;
+    font-family: 'PMC Font', 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    | dark <:
+        background: #121212;
+        color: #f2f2f2;
+    :>
+:>
+
+$top <:
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 44px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+:>
+
+$big <:
+    font-family: 'PMC Header', sans-serif;
+    font-size: 64px;
+    line-height: .95;
+    text-transform: uppercase;
+    | phone <:
+        font-size: 46px;
+    :>
+:>
+
+$list <:
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+:>
+
+$item <:
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 0;
+    border-top: 2px solid #171717;
+    | dark <:
+        border-top-color: #f2f2f2;
+    :>
+    | phone <:
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    :>
+:>
+
+$name <:
+    font-family: 'PMC Header', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    text-transform: uppercase;
+:>
+
+$hint <:
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #666666;
+    | dark <:
+        color: #a3a3a3;
+    :>
+:>
+
+$out <:
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    min-width: 0;
+:>
+
+.. controls ..
+$btn <:
+    padding: 10px 16px;
+    background: #171717;
+    color: #ffffff;
+    border: 2px solid #171717;
+    font-family: 'PMC Font', monospace;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 #337957;
+    *hover <:
+        lift: 2;
+        box-shadow: 6px 6px 0 #337957;
+    :>
+    *press <:
+        sink: 3;
+        box-shadow: 1px 1px 0 #337957;
+    :>
+    *focus <:
+        outline: 3px solid #b49a57;
+        outline-offset: 3px;
+    :>
+    | dark <:
+        background: #f2f2f2;
+        color: #121212;
+        border-color: #f2f2f2;
+    :>
+:>
+
+$ghost <:
+    display: inline-block;
+    padding: 10px 16px;
+    background: transparent;
+    color: inherit;
+    border: 2px solid currentColor;
+    font-family: 'PMC Font', monospace;
+    font-size: 15px;
+    text-decoration: none;
+    *hover <:
+        background: #337957;
+        color: #ffffff;
+        border-color: #337957;
+    :>
+    *press <:
+        sink: 2;
+    :>
+    *focus <:
+        outline: 3px solid #b49a57;
+        outline-offset: 3px;
+    :>
+:>
+
+$field <:
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    background: transparent;
+    border: 2px solid currentColor;
+    font-family: 'PMC Font', monospace;
+    font-size: 16px;
+    *focus <:
+        outline: 3px solid #337957;
+        outline-offset: 2px;
+    :>
+:>
+
+$slider <:
+    width: 100%;
+    max-width: 420px;
+    accent-color: #337957;
+:>
+
+$tick <:
+    width: 22px;
+    height: 22px;
+    accent-color: #337957;
+:>
+
+.. bits ..
+$stat <:
+    font-family: 'PMC Header', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+:>
+
+$chip <:
+    padding: 2px 8px;
+    border: 2px solid currentColor;
+    font-size: 14px;
+:>
+
+$pip <:
+    width: 22px;
+    height: 22px;
+    background: #337957;
+:>
+
+$quote <:
+    font-size: 18px;
+    border-left: 4px solid #337957;
+    padding-left: 12px;
+:>
+
+$thumb <:
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+:>
+
+$mini <:
+    padding: 6px 12px;
+    border: 2px dashed currentColor;
+    font-size: 14px;
+:>
+
+$modes <:
+    padding: 16px;
+    background: #e8f1ec;
+    border-left: 8px solid #337957;
+    | dark <:
+        background: #1f2a24;
+    :>
+    | phone <:
+        border-left-color: #b49a57;
+    :>
+:>
+
+$tbl <:
+    border-collapse: collapse;
+    font-size: 15px;
+:>
+
+$video <:
+    width: 100%;
+    max-width: 420px;
+    border: 2px solid currentColor;
+:>
+
+$fade <:
+    padding: 16px;
+    border: 2px solid #337957;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+    *seen <:
+        opacity: 1;
+        transform: none;
+    :>
+    | still <:
+        opacity: 1;
+        transform: none;
+    :>
+:>
+
+.. 3D ..
+$stage <:
+    width: 100%;
+    height: 340px;
+    background: #f4f4f4;
+    border: 2px solid #171717;
+    | dark <:
+        background: #1b1b1b;
+        border-color: #f2f2f2;
+    :>
+:>
+
+$ground <:
+    colour: #dedede;
+    shine: 0;
+    | dark <:
+        colour: #333333;
+    :>
+:>
+
+$green3d <:
+    colour: #337957;
+    shine: 0.4;
+:>
+
+$gold3d <:
+    colour: #b49a57;
+    shine: 0.9;
+:>
+
+$ink3d <:
+    colour: #2a2a2a;
+    shine: 0.5;
+:>
+
+$glow3d <:
+    colour: #ff7a3d;
+    glow: 0.8;
+:>
+
+$glass3d <:
+    colour: #9bd3b0;
+    glass: 0.6;
+    shine: 0.9;
+:>
+
+.. drawings ..
+$art <:
+    width: 100%;
+    max-width: 420px;
+    border: 2px solid #171717;
+    color: #171717;
+    | dark <:
+        border-color: #f2f2f2;
+        color: #f2f2f2;
+    :>
+:>
+
+$sky <:
+    fill: #e8f1ec;
+    | dark <:
+        fill: #1f2a24;
+    :>
+:>
+
+$sun <:
+    fill: #b49a57;
+:>
+
+$hill <:
+    fill: #337957;
+:>
+
+$hill2 <:
+    fill: #1a4934;
+:>
+
+$path <:
+    stroke: currentColor;
+    stroke-dasharray: 6 6;
+:>
+
+$dot <:
+    fill: #d1453b;
+:>
+
+$bigmark <:
+    width: 140px;
+:>
+-!

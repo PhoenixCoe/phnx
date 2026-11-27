@@ -1,0 +1,30 @@
+!- hidden:
+kind: model;
+name: ~Rocket~;
+
+$hull <:
+    colour: #f4f4f4;
+    shine: 0.6;
+:>
+$fin <:
+    colour: #337957;
+:>
+$window <:
+    colour: #b49a57;
+    shine: 0.9;
+:>
+-!
+
+!- shown:
+tube $hull <: at: 0, 1.2, 0;; size: 0.8, 2.4, 0.8; :>
+cone $hull <: at: 0, 2.9, 0;; size: 0.8, 1, 0.8; :>
+ball $window <: at: 0, 1.7, 0.36;; size: 0.3; :>
+
+.. three fins, turned 120 degrees apart ..
+@ %n in 1 to 3 <:
+    group <:
+        turn: 0, %n x 120, 0;
+        cube $fin <: at: 0, 0.3, 0.55;; size: 0.08, 0.8, 0.6; :>
+    :>
+:>
+-!
