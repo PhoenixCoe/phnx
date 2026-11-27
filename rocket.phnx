@@ -1,4 +1,4 @@
-!- hidden:
+<:: hidden
 kind: model;
 name: ~Rocket~;
 
@@ -13,9 +13,9 @@ $window <:
     colour: #b49a57;
     shine: 0.9;
 :>
--!
+::>
 
-!- shown:
+<:: shown
 tube $hull <: at: 0, 1.2, 0;; size: 0.8, 2.4, 0.8; :>
 cone $hull <: at: 0, 2.9, 0;; size: 0.8, 1, 0.8; :>
 ball $window <: at: 0, 1.7, 0.36;; size: 0.3; :>
@@ -27,4 +27,4 @@ ball $window <: at: 0, 1.7, 0.36;; size: 0.3; :>
         cube $fin <: at: 0, 0.3, 0.55;; size: 0.08, 0.8, 0.6; :>
     :>
 :>
--!
+::>

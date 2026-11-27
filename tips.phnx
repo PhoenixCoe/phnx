@@ -1,4 +1,4 @@
-!- hidden:
+<:: hidden
 kind: data;
 
 .. used by demo.phnx ..
@@ -10,4 +10,4 @@ list %tips < {
     ~Parts are written once and used everywhere.~,
     ~A fork only carries on if the | is on the same line.~
 };
--!
+::>

@@ -1,6 +1,6 @@
-!- hidden:
+<:: hidden
 kind: shared;
-phnx: 2;
+phnx: 3;
 name: ~Phnx demo~;
 about: ~Everything Phnx can do, working.~;
 start: #home;
@@ -10,8 +10,9 @@ use: "rocket.phnx";
 use: "logo.phnx";
 use: "prices.phnx";
 use: "tips.phnx";
-font: ~PMC Header~ "fonts/pmc-header.woff2";
-font: ~PMC Font~ "fonts/pmc-font.woff2";
+font: ~PMC Header~ "fonts/PMCHeader.woff2";
+font: ~PMC Font~ "fonts/PMCFont.woff2";
+font: ~PMC Font Upright~ "fonts/PMCFontUpright.woff2";
 font: ~Inter~ google 400 700;
 
 .. values ..
@@ -49,6 +50,12 @@ text %sent < ~~;
 keep num %visits < 0;
 keep text %note < ~Type here. It stays after a reload.~;
 
+.. Level 3: rich text, locks ..
+text %md < ~## A heading\nSome **bold**, some *italic* and `code`.\n\n- one\n- two\n\n[A safe link](https://pmcstudios.uk) and a [bad one](javascript:alert(1)) that gets taken out.~;
+text %boxed < ~~;
+%opened < none;
+text %print < ~~;
+
 .. moves ..
 &double %n <:
     > %n x 2
@@ -62,8 +69,29 @@ keep text %note < ~Type here. It stays after a reload.~;
     %roll < random 1 to 6;
 :>
 
+.. the top of every tab ..
+&head %t <:
+    box $top <:
+        title ~Phnx demo~ $big
+        words %t $hint
+        nav $tabs <:
+            link ~Text~ #home $tab
+            link ~Values~ #values $tab
+            link ~Logic~ #logic $tab
+            link ~Internet~ #web $tab
+            link ~Pieces~ #pieces $tab
+            link ~3D and drawing~ #art $tab
+            link ~Files~ #files $tab
+            link ~Under the hood~ #hood $tab
+        :>
+    :>
+:>
+
 .. sparks ..
 *load <:
+    %boxed < lock {card: ~4242~, name: ~Phoenix~} with ~hunter2~;
+    %opened < unlock %boxed with ~hunter2~;
+    %print < hash ~hello~;
     %visits++;
     %tip < random %tips;
     %tipfrom < ~A random tip from tips.phnx.~;
@@ -90,23 +118,19 @@ keep text %note < ~Type here. It stays after a reload.~;
         | %dotx over 220 <: %dotx < 20; :>
     :>
 :>
--!
+::>
 
-!- shown:
+<:: shown
 #home $page <:
-    box $top <:
-        title ~Phnx demo~ $big
-        words ~Everything Phnx can do, working. The left side says what made each thing.~ $hint
-    :>
-
+    &head ~Text~
     box $list <:
 
         box $item <:
             &side ~Text effects~, ~\$b\$ \$i\$ \$u\$ \$s\$ \$caps\$ \$code\$ \$mark\$ \$up\$ \$down\$, sizes, colours, weights~
             box $out <:
-                words ~$b$bold$$  $i$italic$$  $u$underline$$  $s$crossed out$$  $caps$caps$$  $code$code$$  $mark$marked$$~
+                words ~$bold$bold$$  $italic$italic$$  $underline$underline$$  $strike$crossed out$$  $caps$caps$$  $code$code$$  $mark$marked$$~
                 words ~E = mc$up$2$$ and H$down$2$$O~
-                words ~$28px$big$$  $12px$small$$  $tomato$tomato$$  $#337957, b$hex green$$  $300$weight 300$$  $Bold800$weight 800$$~
+                words ~$28px$big$$  $12px$small$$  $tomato$tomato$$  $#337957, bold$hex green$$  $300$weight 300$$  $800$weight 800$$~
             :>
         :>
 
@@ -123,8 +147,11 @@ keep text %note < ~Type here. It stays after a reload.~;
         box $item <:
             &side ~Fonts~, ~font: from a file, from Google, or a CSS font~
             box $out <:
-                words ~$PMC Header, 34px$PMC Header from a file$$~
-                words ~$PMC Font, 18px$PMC Font from a file$$~
+                words ~$PMC Header, 40px$PMC Header from a file$$~
+                words ~$PMC Font Upright, 20px$PMC Font Upright, the body text$$~
+                words ~$PMC Font, 20px$PMC Font, the original slanted cut$$~
+                words ~$PMC Header, 40px$\$ \% < > & @ | * # ^ \~ { } [ ] ? !$$~
+                words ~$PMC Font Upright, 22px$\$ \% < > & @ | * # ^ \~ { } [ ] ? !$$~
                 words ~$Inter, 20px, 700$Inter from Google Fonts$$~
                 words ~$Georgia, 20px$Georgia, a CSS font$$~
             :>
@@ -141,6 +168,14 @@ keep text %note < ~Type here. It stays after a reload.~;
                 :>
             :>
         :>
+
+    :>
+:>
+
+#values $page <:
+    name: ~Values · Phnx demo~;
+    &head ~Values~
+    box $list <:
 
         box $item <:
             &side ~Values~, ~num, text, flag, list and cards, with < ++ -- and maths~
@@ -186,7 +221,7 @@ keep text %note < ~Type here. It stays after a reload.~;
                         words ~%pic.name, %pic.size bytes~
                     :>
                 :>
-                words ~Hi %name. %cups cups, level %level, colour $%colour, b$%colour$$, password %secret.size long.~
+                words ~Hi %name. %cups cups, level %level, colour $%colour, bold$%colour$$, password %secret.size long.~
             :>
         :>
 
@@ -194,7 +229,7 @@ keep text %note < ~Type here. It stays after a reload.~;
             &side ~Forks~, ~| check <: :> then | else-if, | <: else, with over under atleast atmost == != has and or not~
             box $out <:
                 input %level 0 to 100 $slider
-                | %level over 80 <: words ~$tomato, b$Loud ($$%level)~ :> | %level over 40 <: words ~$goldenrod, b$Medium$$~ :> | <: words ~$#337957, b$Quiet$$~ :>
+                | %level over 80 <: words ~$tomato, bold$Loud ($$%level)~ :> | %level over 40 <: words ~$goldenrod, bold$Medium$$~ :> | <: words ~$#337957, bold$Quiet$$~ :>
                 | %on and %level atleast 50 <: words ~Tick box is on and the level is at least 50.~ :>
                 | not %on <: words ~The tick box is off.~ :>
                 | %fruit has ~fig~ <: words ~The fruit list has fig in it.~ :>
@@ -229,6 +264,14 @@ keep text %note < ~Type here. It stays after a reload.~;
                 words ~The last row skips 4 and stops at 8.~ $hint
             :>
         :>
+
+    :>
+:>
+
+#logic $page <:
+    name: ~Logic · Phnx demo~;
+    &head ~Logic~
+    box $list <:
 
         box $item <:
             &side ~Moves and parts~, ~&move does a job and > hands back an answer. &part reuses pieces.~
@@ -283,6 +326,14 @@ keep text %note < ~Type here. It stays after a reload.~;
             :>
         :>
 
+    :>
+:>
+
+#web $page <:
+    name: ~Internet · Phnx demo~;
+    &head ~Internet~
+    box $list <:
+
         box $item <:
             &side ~Internet~, ~get with oops, post with oops~
             box $out <:
@@ -306,6 +357,37 @@ keep text %note < ~Type here. It stays after a reload.~;
                 words %sent
             :>
         :>
+
+        box $item <:
+            &side ~Rich text~, ~rich shows safe formatted text, like an AI reply~
+            box $out <:
+                rich %md
+            :>
+        :>
+
+        box $item <:
+            &side ~Locks~, ~lock, unlock and hash, built in~
+            box $out <:
+                words ~Locked card: %boxed.size characters, starting %boxed.first~
+                | %opened <: words ~Unlocked with the right password: %opened.name, %opened.card~ :>
+                words ~hash of "hello": %print~
+            :>
+        :>
+
+        box $item <:
+            &side ~Frames~, ~frame shows another page, and tell talks to it~
+            box $out <:
+                frame ^https://phoenixcoe.github.io/phnx/second/^ ~The second page~ $fr
+            :>
+        :>
+
+    :>
+:>
+
+#pieces $page <:
+    name: ~Pieces · Phnx demo~;
+    &head ~Pieces~
+    box $list <:
 
         box $item <:
             &side ~Pieces~, ~title subtitle words image link button box row stack header nav section footer form table~
@@ -351,6 +433,23 @@ keep text %note < ~Type here. It stays after a reload.~;
                 :>
             :>
         :>
+
+        box $item <:
+            &side ~New looks~, ~dots: fade: text: up shadow: text, and *here~
+            box $out <:
+                box $halftone
+                words ~Sideways~ $sideways
+                words ~Letter shadow~ $lettershadow
+            :>
+        :>
+
+    :>
+:>
+
+#art $page <:
+    name: ~3D and drawing · Phnx demo~;
+    &head ~3D and drawing~
+    box $list <:
 
         box $item <:
             &side ~3D~, ~scene camera light floor cube ball tube cone ring group, a model file, orbit, shine glow glass~
@@ -403,6 +502,14 @@ keep text %note < ~Type here. It stays after a reload.~;
             :>
         :>
 
+    :>
+:>
+
+#files $page <:
+    name: ~Files · Phnx demo~;
+    &head ~Files~
+    box $list <:
+
         box $item <:
             &side ~Mixing files~, ~use: "file.phnx" brings in a kit, data, a table, a model or a drawing~
             box $out <:
@@ -429,6 +536,47 @@ keep text %note < ~Type here. It stays after a reload.~;
             &side ~Other kinds~, ~kind: page site redirect scene model drawing kit data table~
             box $out <:
                 words ~A redirect file sends an old address somewhere new. A scene, model or drawing file can also be built on its own as a full-screen page. Drawings also save as .svg.~
+            :>
+        :>
+
+        box $item <:
+            &side ~Packs~, ~phnx pack folder makes one .phnz, phnx unpack gets it all back~
+            box $out <:
+                words ~A .phnz pack holds any files, perfectly. An 8K picture comes back as the same 8K picture, checked by fingerprint. The list at the top is under 1 KB, and there's nothing else to download to open it.~
+            :>
+        :>
+
+    :>
+:>
+
+#hood $page <:
+    name: ~Under the hood · Phnx demo~;
+    &head ~Under the hood~
+    box $list <:
+
+        box $item <:
+            &side ~This site~, ~made: what built it~
+            box $out <:
+                words ~Made from $code$%made.file$$ with Phnx %made.phnx, as a $code$kind: %made.kind$$ project.~
+                words ~Files: %made.files~
+                words ~Built %made.built in %made.buildms ms.~
+                words ~Inside: %made.values values, %made.looks looks, %made.moves moves, %made.parts parts, %made.sparks sparks and %made.places places.~
+                words ~Fonts: %made.fonts~
+                words ~Script %made.js bytes and styles %made.css bytes before compression, shared by every page and kept for offline.~
+            :>
+        :>
+        box $item <:
+            &side ~This visit~, ~speed: how fast it came~
+            box $out <:
+                words ~Ready after %speed.ready ms, fully loaded after %speed.load ms.~
+                words ~First thing on screen after %speed.first ms.~
+                words ~This page was %speed.size bytes over the network (0 means it came from the device).~
+            :>
+        :>
+        box $item <:
+            &side ~How it was made~, ~no HTML, CSS or JS written by hand~
+            box $out <:
+                words ~Every page here was written in .phnx. The compiler turns it into finished pages ahead of time, so they show before any script runs, then adds one shared script for the moving parts. Sites work offline after the first visit, and each page carries its own security rules.~
             :>
         :>
 
@@ -461,4 +609,4 @@ keep text %note < ~Type here. It stays after a reload.~;
         link ~Back to the demo~ #home $ghost
     :>
 :>
--!
+::>

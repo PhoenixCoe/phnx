@@ -1,10 +1,10 @@
-!- hidden:
+<:: hidden
 kind: drawing;
 name: ~Phnx logo~;
 size: 188, 120;
--!
+::>
 
-!- shown:
+<:: shown
 .. the start: <: ..
 shape <: points: 40, 22, 12, 60, 40, 98, 56, 98, 28, 60, 56, 22; :>
 rect <: at: 60, 38;; size: 14; :>
@@ -14,4 +14,4 @@ rect <: at: 60, 68;; size: 14; :>
 rect <: at: 114, 38;; size: 14; :>
 rect <: at: 114, 68;; size: 14; :>
 shape <: points: 148, 22, 176, 60, 148, 98, 132, 98, 160, 60, 132, 22; :>
--!
+::>
